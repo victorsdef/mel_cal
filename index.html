@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08060d">
+  <meta name="description" content="Una función especial: El mundo es tu escenario.">
+  <title>El mundo es tu escenario</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="experience" id="experience" data-scene="theatre">
+    <canvas class="particles" id="particles" aria-hidden="true"></canvas>
+    <div class="backdrop" aria-hidden="true">
+      <div class="sky-glow"></div><div class="moon"></div><div class="constellation"></div>
+      <div class="beam beam-left"></div><div class="beam beam-right"></div>
+      <div class="haze"></div><div class="stage-floor"></div>
+      <div class="scenery-sides" aria-hidden="true">
+        <svg class="side-art side-art-left" viewBox="0 0 360 650" preserveAspectRatio="xMidYMax meet">
+          <defs><linearGradient id="treeGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c7a96b"/><stop offset="1" stop-color="#513548"/></linearGradient><radialGradient id="leafGlow"><stop stop-color="#d99ab0" stop-opacity=".58"/><stop offset="1" stop-color="#77405f" stop-opacity=".08"/></radialGradient></defs>
+          <ellipse cx="158" cy="245" rx="112" ry="160" fill="url(#leafGlow)"/>
+          <path d="M5 650Q78 535 105 425Q126 338 118 245Q109 144 148 0M113 392Q67 329 26 304M120 296Q174 251 207 193M98 466Q46 439 14 399M129 183Q75 149 50 103M143 105Q190 70 210 25" fill="none" stroke="url(#treeGold)" stroke-width="9" stroke-linecap="round"/>
+          <path d="M5 650Q78 535 105 425Q126 338 118 245Q109 144 148 0" fill="none" stroke="#180e18" stroke-opacity=".7" stroke-width="22"/>
+          <g fill="#b97894" opacity=".8"><ellipse cx="34" cy="290" rx="19" ry="9" transform="rotate(25 34 290)"/><ellipse cx="61" cy="318" rx="18" ry="8" transform="rotate(-20 61 318)"/><ellipse cx="202" cy="185" rx="21" ry="9" transform="rotate(-35 202 185)"/><ellipse cx="177" cy="216" rx="16" ry="8" transform="rotate(22 177 216)"/><ellipse cx="47" cy="91" rx="18" ry="8" transform="rotate(26 47 91)"/><ellipse cx="204" cy="28" rx="18" ry="8" transform="rotate(-35 204 28)"/></g>
+        </svg>
+        <svg class="side-art side-art-right" viewBox="0 0 360 650" preserveAspectRatio="xMaxYMax meet">
+          <defs><radialGradient id="starGlow"><stop stop-color="#f4deb0" stop-opacity=".75"/><stop offset="1" stop-color="#cdb3ff" stop-opacity="0"/></radialGradient></defs>
+          <g fill="none" stroke="#d9c8ff" stroke-opacity=".4" stroke-width="1.2"><path d="M55 125L113 86 167 136 219 93 281 145 315 102"/><path d="M72 325L124 278 176 315 233 254 282 292"/><path d="M113 86L124 278M167 136L176 315M219 93L233 254"/></g>
+          <g fill="#f3dfb8"><circle cx="55" cy="125" r="2.4"/><circle cx="113" cy="86" r="3.1"/><circle cx="167" cy="136" r="2"/><circle cx="219" cy="93" r="3.2"/><circle cx="281" cy="145" r="2.3"/><circle cx="315" cy="102" r="2.5"/><circle cx="72" cy="325" r="2"/><circle cx="124" cy="278" r="3"/><circle cx="176" cy="315" r="2.5"/><circle cx="233" cy="254" r="3.2"/><circle cx="282" cy="292" r="2.2"/></g>
+          <g fill="url(#starGlow)"><circle cx="113" cy="86" r="24"/><circle cx="219" cy="93" r="30"/><circle cx="233" cy="254" r="26"/></g>
+          <path d="M250 170l4 12 12 4-12 4-4 12-4-12-12-4 12-4zM74 205l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM306 376l4 10 10 4-10 3-4 11-3-11-11-3 11-4z" fill="#f5deb3" opacity=".78"/>
+        </svg>
+      </div>
+      <div class="curtain curtain-left"></div><div class="curtain curtain-right"></div>
+      <div class="proscenium"></div>
+    </div>
+    <header class="topline" aria-label="Controles de la experiencia">
+      <span class="wordmark">UNA FUNCIÓN ESPECIAL</span>
+      <div class="controls">
+        <button class="icon-button" id="play-toggle" aria-label="Pausar video" title="Pausar o reanudar">Ⅱ</button>
+        <button class="icon-button" id="audio-toggle" aria-label="Activar audio" title="Activar o silenciar audio">♫</button>
+        <button class="icon-button" id="fullscreen-toggle" aria-label="Pantalla completa" title="Pantalla completa">⛶</button>
+      </div>
+    </header>
+
+    <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+      <div class="ticket-wrap">
+        <article class="ticket">
+          <div class="ticket-main">
+            <div class="ticket-top"><span>TEATRO DE LOS SUEÑOS</span><span class="ticket-star">✧</span></div>
+            <p class="eyebrow">INVITACIÓN PERSONAL</p>
+            <h1 id="welcome-title">El mundo<br><em>es tu escenario</em></h1>
+            <p class="welcome-note">Hay personas que convierten pequeños momentos en arte.</p>
+            <div class="ticket-rule"></div>
+            <div class="ticket-meta"><span>UNA FUNCIÓN<br><b>MUY ESPECIAL</b></span><span class="ticket-seat">ASIENTO<br><b>★ FILA 01</b></span></div>
+          </div>
+          <div class="ticket-stub"><span class="stub-label">ADMISIÓN</span><span class="stub-star">✦</span><span class="stub-no">N.º 001</span><span class="stub-vertical">SOLO PARA TI</span></div>
+        </article>
+        <button class="start-button" id="start-button"><span>Tomar mi lugar</span><b aria-hidden="true">→</b></button>
+      </div>
+      <span class="welcome-foot">UNA NOCHE PARA CELEBRAR TODO LO QUE ERES</span>
+    </section>
+
+    <section class="show" id="show" aria-live="polite">
+      <div class="scene-number" id="scene-number">I <i>·</i> EL TEATRO</div>
+      <div class="performer-wrap" id="performer-wrap">
+        <div class="performer-shadow"></div>
+        <div class="silhouette" id="silhouette" aria-hidden="true">
+          <svg viewBox="0 0 240 440" role="img" aria-label="Silueta provisional de una bailarina">
+            <defs><linearGradient id="figureLight" x1="0" x2="1"><stop stop-color="#8f668e"/><stop offset=".5" stop-color="#f4d6ac"/><stop offset="1" stop-color="#8a5278"/></linearGradient></defs>
+            <ellipse cx="118" cy="53" rx="19" ry="24" fill="url(#figureLight)"/>
+            <path d="M104 39q5-27 29-13l8 22q-14-16-30-6z" fill="#19101b"/>
+            <path d="M110 78q10-8 19 0l17 64q-12 15-52 4z" fill="url(#figureLight)"/>
+            <path d="M105 85Q75 99 63 137l-30 49q-5 10 4 13 7 2 13-7l38-43 30-22M133 87q24 6 34 29l30 5q13 0 14 9t-11 10l-47-1q-12-1-18-14l-14-20" fill="none" stroke="url(#figureLight)" stroke-width="11" stroke-linecap="round"/>
+            <path d="M89 139q31 14 60-1l34 55q-58 34-125 2z" fill="#9b5475" opacity=".9"/>
+            <path d="M105 185l-15 93-31 113q-2 11 9 12 9 1 13-10l49-93 23-103M133 188l8 82 33 105q5 12 15 7 8-4 4-16l-18-114 1-75" fill="none" stroke="url(#figureLight)" stroke-width="12" stroke-linecap="round"/>
+            <path d="M59 402l-24 14q-8 7 3 9h35q7-3 8-12M188 382l20 22q7 10-4 11h-32q-8-3-5-12" fill="#d4af80"/>
+          </svg>
+        </div>
+        <video class="performer-video" id="dance-video" playsinline preload="metadata" aria-label="Video de danza"></video>
+        <video class="performer-video singer-video" id="sing-video" playsinline preload="metadata" aria-label="Video de canto"></video>
+      </div>
+      <div class="scene-copy" id="scene-copy">
+        <p class="eyebrow" id="act-kicker">ACTO I</p>
+        <h2 id="act-title">El teatro</h2>
+        <p id="act-message">Hay quienes necesitan palabras para expresarse. Tú encontraste otra manera de hacerlo.</p>
+      </div>
+      <div class="progress-track"><span id="progress-fill"></span></div>
+      <div class="scene-hint" id="scene-hint">DEJA QUE LA FUNCIÓN TE LLEVE</div>
+    </section>
+
+    <section class="finale" id="finale" aria-labelledby="finale-title">
+      <p class="eyebrow">TELÓN FINAL</p>
+      <h2 id="finale-title">Una pequeña confesión</h2>
+      <div class="finale-message">
+        <p>No sé cuántos escenarios te esperan, cuántas canciones te quedan por cantar ni cuántos sueños te faltan por cumplir.</p>
+        <p>Pero espero que nunca pierdas esa parte de ti que disfruta hacer lo que ama.</p>
+        <p>Y quizás algún día tenga la suerte de estar entre quienes te aplaudan.</p>
+        <p>Por ahora, quería regalarte un pequeño escenario.<br>Uno que fuera solamente tuyo.</p>
+      </div>
+      <p class="signature" id="signature"></p>
+      <div class="final-actions">
+        <button class="text-button" id="replay-button">↶ &nbsp; Volver a vivir la experiencia</button>
+        <button class="start-button surprise-trigger" id="surprise-button"><span>Descubrir una última sorpresa</span><b>✧</b></button>
+      </div>
+    </section>
+
+    <section class="music-box" id="music-box" aria-hidden="true">
+      <button class="close-box" id="close-box" aria-label="Cerrar sorpresa">×</button>
+      <p class="eyebrow">UN SECRETO ENTRE BAMBALINAS</p>
+      <button class="box-art" id="box-art" aria-label="Abrir la caja musical">
+        <span class="box-lid"></span><span class="box-base"></span>
+        <span class="box-dancer" aria-hidden="true">✧</span>
+        <span class="box-spark">✦</span>
+      </button>
+      <p class="box-prompt" id="box-prompt">Abre la caja musical</p>
+      <p class="secret-message" id="secret-message">De todos los escenarios que pude imaginar, este necesitaba una protagonista como tú… y un loco que, además de pensar que eres preciosa, admira muchísimo la persona que eres. Y bueno, creo que ya sabes quién es ese loco./p>
+    </section>
+  </main>
+</body>
+</html>
